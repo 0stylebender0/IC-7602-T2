@@ -3,8 +3,8 @@
   ansible.builtin.slurp:
     src: "{{ item }}"
   loop:
-    - "{{ vpn_pki }}/issued/{{ vpn_client }}.crt"
     - "{{ vpn_pki }}/ca.crt"
+    - "{{ vpn_pki }}/issued/{{ vpn_client }}.crt"
     - "{{ vpn_pki }}/private/{{ vpn_client }}.key"
     - "{{ vpn_tls_key }}"
   register: vpn_material
