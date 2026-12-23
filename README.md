@@ -63,7 +63,7 @@ En `inventory/hosts.ini` se ponen la IP, el usuario y la llave del servidor. Tod
 
 ```ini
 [vpn]
-vpn-server ansible_host=203.0.113.10 ansible_user=ubuntu ansible_ssh_private_key_file=~/.ssh/vpn-lab.pem
+vpn-server ansible_host=X.X.X.X ansible_user=ubuntu ansible_ssh_private_key_file=ruta.pem
 ```
 
 En `group_vars/vpn.yml` se cambian `vpn_endpoint` (IP o dominio que ven los clientes) y `vpn_clients`.
@@ -73,7 +73,7 @@ En `group_vars/vpn.yml` se cambian `vpn_endpoint` (IP o dominio que ven los clie
 Desde la carpeta `T2`
 
 ```bash
-chmod 600 ~/.ssh/vpn-lab.pem
+chmod 600 rutaa_al_archivo.pem
 ansible-inventory -i inventory/hosts.ini --graph
 ansible vpn -i inventory/hosts.ini -m ansible.builtin.ping
 ```
